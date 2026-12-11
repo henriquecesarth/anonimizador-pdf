@@ -1,0 +1,21 @@
+# Ambiente Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testes e caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Ambiente e arquivos temporários
+.env
+.env.*
+tmp/
+*.log
+
+# Segurança / LGPD: nunca versionar PDFs reais ou saídas geradas
+*.pdf
+!tests/fixtures/*.pdf

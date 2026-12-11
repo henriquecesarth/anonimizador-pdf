@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Substituidor de Entidades em PDF</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --border: #dce2ec;
+      --text: #1b2430;
+      --muted: #5b6778;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --pessoa-bg: #eef2ff;
+      --pessoa-fg: #3730a3;
+      --badge-bg: #eef2f6;
+      --badge-fg: #334155;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-fg: #92400e;
+      --ok-bg: #ecfdf5;
+      --ok-border: #6ee7b7;
+      --ok-fg: #065f46;
+      --err-bg: #fef2f2;
+      --err-border: #fca5a5;
+      --err-fg: #991b1b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 32px auto;
+      padding: 0 16px 48px;
+    }
+
+    header {
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .privacy-note {
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .upload-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    input[type="file"] {
+      flex: 1;
+      min-width: 240px;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #cbd5e1;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+
+    .alert {
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+    }
+
+    .alert-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-fg); }
+    .alert-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-fg); }
+    .alert-err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-fg); }
+
+    .hidden { display: none; }
+
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--badge-bg);
+      color: var(--badge-fg);
+    }
+
+    .pill-pessoa {
+      background: var(--pessoa-bg);
+      color: var(--pessoa-fg);
+    }
+
+    .group-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+
+    .group-item.is-pessoa {
+      border-left: 4px solid var(--primary);
+    }
+
+    .group-top {
+      display: grid;
+      grid-template-columns: 1fr minmax(240px, 340px);
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 720px) {
+      .group-top {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .group-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 6px 0 8px;
+      word-break: break-word;
+    }
+
+    .variations {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .var-chip {
+      font-size: 0.8rem;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.94rem;
+    }
+
+    input[type="text"]:focus {
+      outline: 2px solid rgba(29, 78, 216, 0.25);
+      border-color: var(--primary);
+    }
+
+    details {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    details summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .occ-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+
+    .occ-list li {
+      margin-bottom: 4px;
+    }
+
+    .manual-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .manual-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .actions-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: flex-end;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Substituidor de Entidades em PDF Digital</h1>
+      <p class="subtitle">
+        Descoberta automática via <strong>anonimizador-dp</strong>, revisão humana sem tarja e redação real com reinserção estilizada via PyMuPDF.
+      </p>
+    </header>
+
+    <section class="card" id="upload-card">
+      <div class="privacy-note">
+        <strong>Escopo e Privacidade:</strong> funciona apenas em PDFs digitais (texto selecionável). O arquivo permanece somente em memória durante esta sessão e é descartado imediatamente após gerar o download, sem gravação em disco ou logs de conteúdo.
+      </div>
+      <form id="upload-form" class="upload-row">
+        <input id="pdf-file" type="file" accept="application/pdf,.pdf" required />
+        <button id="btn-analisar" type="submit" class="btn-primary">Analisar PDF</button>
+      </form>
+    </section>
+
+    <div id="status-banner" class="alert hidden" role="status"></div>
+
+    <section id="review-section" class="hidden">
+      <div class="card">
+        <div class="summary-bar">
+          <div class="meta-pills" id="meta-pills"></div>
+          <button id="btn-reset" type="button" class="btn-secondary">Nova Análise</button>
+        </div>
+        <div id="avisos-container"></div>
+        <p class="subtitle" style="margin-bottom: 16px;">
+          Informe o texto substituto apenas nos itens que deseja alterar. Campos em branco permanecem inalterados no documento.
+        </p>
+        <div id="groups-container"></div>
+      </div>
+
+      <div class="card">
+        <div class="summary-bar" style="margin-bottom: 12px;">
+          <h2 style="margin: 0; font-size: 1.15rem;">Termos Manuais</h2>
+          <button id="btn-add-manual" type="button" class="btn-secondary">+ Adicionar termo manual</button>
+        </div>
+        <p class="subtitle" style="margin-bottom: 12px;">
+          Inclua aqui nomes, apelidos ou termos específicos que não foram sugeridos automaticamente.
+        </p>
+        <div id="manual-container"></div>
+
+        <div class="actions-footer">
+          <button id="btn-aplicar" type="button" class="btn-primary">
+            Aplicar Substituições e Baixar PDF
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      const uploadForm = document.getElementById("upload-form");
+      const pdfFileInput = document.getElementById("pdf-file");
+      const btnAnalisar = document.getElementById("btn-analisar");
+      const btnAplicar = document.getElementById("btn-aplicar");
+      const btnAddManual = document.getElementById("btn-add-manual");
+      const btnReset = document.getElementById("btn-reset");
+      const statusBanner = document.getElementById("status-banner");
+      const reviewSection = document.getElementById("review-section");
+      const metaPills = document.getElementById("meta-pills");
+      const avisosContainer = document.getElementById("avisos-container");
+      const groupsContainer = document.getElementById("groups-container");
+      const manualContainer = document.getElementById("manual-container");
+
+      let currentSessionId = null;
+      let currentGroups = [];
+
+      function showBanner(kind, message) {
+        statusBanner.className = `alert alert-${kind}`;
+        statusBanner.textContent = message;
+        statusBanner.classList.remove("hidden");
+      }
+
+      function hideBanner() {
+        statusBanner.className = "alert hidden";
+        statusBanner.textContent = "";
+      }
+
+      function createPill(text, extraClass = "") {
+        const span = document.createElement("span");
+        span.className = `pill ${extraClass}`.trim();
+        span.textContent = text;
+        return span;
+      }
+
+      function resetState(keepBanner = false) {
+        currentSessionId = null;
+        currentGroups = [];
+        metaPills.replaceChildren();
+        avisosContainer.replaceChildren();
+        groupsContainer.replaceChildren();
+        manualContainer.replaceChildren();
+        reviewSection.classList.add("hidden");
+        uploadForm.reset();
+        if (!keepBanner) hideBanner();
+      }
+
+      function renderGroups(grupos) {
+        groupsContainer.replaceChildren();
+        if (!grupos.length) {
+          const empty = document.createElement("p");
+          empty.className = "subtitle";
+          empty.textContent = "Nenhum nome de pessoa detectado automaticamente. Você pode adicionar nomes ou termos manualmente abaixo.";
+          groupsContainer.appendChild(empty);
+          return;
+        }
+
+        grupos.forEach((grupo) => {
+          const card = document.createElement("div");
+          card.className = `group-item ${grupo.tipo === "PESSOA" ? "is-pessoa" : ""}`;
+
+          const top = document.createElement("div");
+          top.className = "group-top";
+
+          const left = document.createElement("div");
+          const pillsRow = document.createElement("div");
+          pillsRow.className = "meta-pills";
+          pillsRow.appendChild(createPill(grupo.tipo, grupo.tipo === "PESSOA" ? "pill-pessoa" : ""));
+          pillsRow.appendChild(createPill(`${grupo.total_ocorrencias} ocorrência(s)`));
+          left.appendChild(pillsRow);
+
+          const title = document.createElement("div");
+          title.className = "group-title";
+          title.textContent = grupo.valor_original;
+          left.appendChild(title);
+
+          const varsWrap = document.createElement("div");
+          varsWrap.className = "variations";
+          grupo.variacoes.forEach((v) => {
+            const chip = document.createElement("span");
+            chip.className = "var-chip";
+            chip.textContent = v;
+            varsWrap.appendChild(chip);
+          });
+          left.appendChild(varsWrap);
+
+          const details = document.createElement("details");
+          const summary = document.createElement("summary");
+          summary.textContent = "Ver ocorrências e contexto";
+          details.appendChild(summary);
+
+          const ul = document.createElement("ul");
+          ul.className = "occ-list";
+          grupo.ocorrencias.forEach((occ) => {
+            const li = document.createElement("li");
+            const strong = document.createElement("strong");
+            strong.textContent = `Página ${occ.pagina}: `;
+            li.appendChild(strong);
+            li.appendChild(document.createTextNode(occ.contexto));
+            ul.appendChild(li);
+          });
+          details.appendChild(ul);
+          left.appendChild(details);
+
+          const right = document.createElement("div");
+          const label = document.createElement("label");
+          label.className = "field-label";
+          label.setAttribute("for", `sub-${grupo.id}`);
+          label.textContent = "Substituir por (opcional):";
+
+          const input = document.createElement("input");
+          input.type = "text";
+          input.id = `sub-${grupo.id}`;
+          input.placeholder = "Deixe em branco para manter original";
+          input.value = grupo.substituto || "";
+          input.addEventListener("input", (ev) => {
+            grupo.substituto = ev.target.value;
+          });
+
+          right.appendChild(label);
+          right.appendChild(input);
+
+          top.appendChild(left);
+          top.appendChild(right);
+          card.appendChild(top);
+          groupsContainer.appendChild(card);
+        });
+      }
+
+      function addManualRow(termo = "", substituto = "") {
+        const row = document.createElement("div");
+        row.className = "manual-row";
+
+        const inputTermo = document.createElement("input");
+        inputTermo.type = "text";
+        inputTermo.className = "manual-termo";
+        inputTermo.placeholder = "Termo original exato no PDF";
+        inputTermo.value = termo;
+
+        const inputSub = document.createElement("input");
+        inputSub.type = "text";
+        inputSub.className = "manual-sub";
+        inputSub.placeholder = "Substituto desejado";
+        inputSub.value = substituto;
+
+        const btnRemove = document.createElement("button");
+        btnRemove.type = "button";
+        btnRemove.className = "btn-danger";
+        btnRemove.textContent = "Remover";
+        btnRemove.addEventListener("click", () => row.remove());
+
+        row.appendChild(inputTermo);
+        row.appendChild(inputSub);
+        row.appendChild(btnRemove);
+        manualContainer.appendChild(row);
+      }
+
+      btnAddManual.addEventListener("click", () => addManualRow());
+      btnReset.addEventListener("click", () => resetState(false));
+
+      uploadForm.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const file = pdfFileInput.files && pdfFileInput.files[0];
+        if (!file) {
+          showBanner("err", "Selecione um arquivo PDF digital.");
+          return;
+        }
+
+        hideBanner();
+        btnAnalisar.disabled = true;
+        btnAnalisar.textContent = "Analisando...";
+
+        try {
+          const formData = new FormData();
+          formData.append("file", file);
+
+          const resp = await fetch("/api/analisar", {
+            method: "POST",
+            body: formData,
+          });
+
+          if (!resp.ok) {
+            const errData = await resp.json().catch(() => ({}));
+            throw new Error(errData.detail || `Erro HTTP ${resp.status}`);
+          }
+
+          const data = await resp.json();
+          currentSessionId = data.session_id;
+          currentGroups = data.grupos || [];
+
+          metaPills.replaceChildren(
+            createPill(`Detector: ${data.detector_ativo}`),
+            createPill(`${data.total_paginas} página(s)`),
+            createPill(`${currentGroups.length} pessoa(s) encontrada(s)`)
+          );
+
+          avisosContainer.replaceChildren();
+          (data.avisos || []).forEach((aviso) => {
+            const box = document.createElement("div");
+            box.className = "alert alert-warn";
+            box.textContent = aviso;
+            avisosContainer.appendChild(box);
+          });
+
+          renderGroups(currentGroups);
+          manualContainer.replaceChildren();
+          addManualRow();
+          reviewSection.classList.remove("hidden");
+          btnAplicar.disabled = false;
+        } catch (err) {
+          showBanner("err", err.message || "Falha ao analisar PDF.");
+        } finally {
+          btnAnalisar.disabled = false;
+          btnAnalisar.textContent = "Analisar PDF";
+        }
+      });
+
+      btnAplicar.addEventListener("click", async () => {
+        if (!currentSessionId) {
+          showBanner("err", "Sessão inválida ou já finalizada. Envie o PDF novamente.");
+          return;
+        }
+
+        const substituicoes = currentGroups
+          .filter((g) => (g.substituto || "").trim().length > 0)
+          .map((g) => ({
+            id: g.id,
+            variacoes: g.variacoes,
+            substituto: g.substituto.trim(),
+          }));
+
+        const termos_manuais = [];
+        manualContainer.querySelectorAll(".manual-row").forEach((row) => {
+          const termo = row.querySelector(".manual-termo").value.trim();
+          const substituto = row.querySelector(".manual-sub").value.trim();
+          if (termo && substituto) {
+            termos_manuais.push({ termo, substituto });
+          }
+        });
+
+        btnAplicar.disabled = true;
+        btnAplicar.textContent = "Aplicando redação...";
+        hideBanner();
+
+        try {
+          const resp = await fetch("/api/aplicar", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              session_id: currentSessionId,
+              substituicoes,
+              termos_manuais,
+            }),
+          });
+
+          if (!resp.ok) {
+            const errData = await resp.json().catch(() => ({}));
+            throw new Error(errData.detail || `Erro HTTP ${resp.status}`);
+          }
+
+          const blob = await resp.blob();
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "documento_substituido.pdf";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          URL.revokeObjectURL(url);
+
+          resetState(true);
+          showBanner(
+            "ok",
+            "PDF substituído e sanitizado baixado com sucesso. A sessão em memória foi encerrada imediatamente."
+          );
+        } catch (err) {
+          showBanner("err", err.message || "Falha ao aplicar substituições.");
+          btnAplicar.disabled = false;
+        } finally {
+          btnAplicar.textContent = "Aplicar Substituições e Baixar PDF";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

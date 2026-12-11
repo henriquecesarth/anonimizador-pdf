@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "project": "pdf-substituidor",
+  "modules": {
+    "models": {
+      "status": "done",
+      "notes": "Schemas Pydantic v2 para análise, ocorrências, revisão humana, termos manuais e aplicação."
+    },
+    "pii_detector": {
+      "status": "done",
+      "notes": "Protocolo PiiDetector, adaptador AnonimizadorDpDetector (spaCy NER com pipes parser/lemmatizer desativados para desempenho, projeção-sombra Title Case em linha única, validação estrita anti-PJe/BNMP: whitelist de caracteres, bloqueio de ícones PUA adjacentes, rótulos seguidos de ':', caixas mistas, metades duplicadas, siglas 2-letras e POS NOUN/ADJ/INTJ/X/VERB, além de filtro de vocabulário minúsculo para grupos não ancorados), fallback RegexHeuristicPiiDetector e descarte de prefixos subsumidos."
+    },
+    "pdf_engine": {
+      "status": "done",
+      "notes": "Ordenação decrescente por comprimento, consumo de ocorrências multi-rect em texto justificado/quebrado sem duplicar reinserção, proteção de fronteira de palavra, preservação da mesma fonte original embarcada no PDF (com validação de cobertura de glifos e fallback para fontes do SO/Base-14), redação real sem tarja, reinserção via insert_textbox, sanitização binária completa e silenciamento de erros JPX no stderr do MuPDF."
+    },
+    "main_api": {
+      "status": "done",
+      "notes": "FastAPI com EphemeralSessionStore em memória (TTL configurável + limpeza imediata pós-aplicação), endpoints /api/analisar e /api/aplicar, silenciamento de erros do MuPDF no stderr e logs estruturados sem PII."
+    },
+    "frontend": {
+      "status": "done",
+      "notes": "Interface autocontida em HTML/CSS/JS para upload de PDF digital, revisão exclusiva de nomes de pessoas, termos manuais e download do PDF sanitizado."
+    },
+    "tests": {
+      "status": "done",
+      "notes": "Suíte pytest (16 testes) cobrindo detecção exclusiva de PESSOA, nomes quebrados entre linhas, descarte de prefixos subsumidos e falsos positivos de formulário PJe/BNMP, UI com PUA, polícia e siglas, preservação da mesma fonte embarcada/fallback de subset, redação multi-rect sem duplicação, sanitização binária, endpoints ponta a ponta, limpeza de sessão e verificação de ausência de PII via caplog."
+    }
+  },
+  "verified_contracts": {
+    "anonimizador_dp": {
+      "installed_version": "1.1.0",
+      "adapter_entrypoint": "backend.pii_detector.AnonimizadorDpDetector (via from anonimizar import Anonimizar)",
+      "known_constraints": [
+        "O nome do pacote no PyPI é anonimizador-dp, mas o módulo Python importável é anonimizar.",
+        "extract_entities descarta IGNORE_LABELS = ['LOC', 'MISC', 'ORG', 'PER'] internamente; o adaptador reutiliza self._anonymizer.nlp_trained para extrair PER/ORG/LOC e preservar detecção de nomes de pessoas.",
+        "O modelo spaCy pt_core_news_sm fragmenta nomes em ALL CAPS entre MISC e ORG; uma projeção-sombra 1:1 em Title Case recupera o span completo como PER sem alterar offsets.",
+        "use_cpf_validator=True descarta CPFs com dígito verificador inválido (incluindo fixtures sintéticas); complemento regex captura CPFs formatados.",
+        "Loggers internos da biblioteca anonimizar emitem conteúdo textual em nível DEBUG; o adaptador injeta logger silenciado e desabilita logging.getLogger('anonimizar').",
+        "extract_entities chama os.path.isfile(text_or_path); bytes nulos são removidos antes da chamada."
+      ]
+    },
+    "endpoints": ["/api/analisar", "/api/aplicar"]
+  },
+  "architecture_decisions": [
+    "Fixado PyMuPDF>=1.25.0,<2.0.0 (1.28.2) e pins compatíveis com spacy==3.8.4 em .venv Python 3.12.10.",
+    "Modelo spaCy PT-BR pt_core_news_sm-3.8.0 instalado como padrão leve local, com suporte automático em cascata para pt_core_news_lg -> pt_core_news_md -> pt_core_news_sm.",
+    "Projeção-sombra em Title Case em linha única + preservação de nomes quebrados em linha única + validação estrita multi-palavra (POS spaCy bloqueando VERB/AUX/ADV/NOUN/ADJ/INTJ/X, bloqueio de ícones PUA, rótulos com ':', caixas mistas, metades duplicadas, siglas 2-letras e filtro de vocabulário minúsculo em grupos não ancorados) + otimização com nlp.select_pipes(disable=['parser', 'lemmatizer']).",
+    "Consumo multi-rect (_consumir_ocorrencia_rects) para unificar ocorrências divididas por justificação ou quebra de linha em uma única inserção de texto.",
+    "Preservação da mesma fonte do PDF de upload via extração dos buffers embarcados (doc.extract_font) com checagem de glifos (has_glyph) e fallback em cascata para fontes instaladas no SO e Base-14.",
+    "Redação real via add_redact_annot + apply_redactions seguida de insert_textbox preservando baseline (y0 == rect.y0) e ajustando linha única antes de expansão vertical.",
+    "Sanitização binária com limpeza de TOC, set_metadata({}), del_xml_metadata() e tobytes(garbage=4, deflate=True, clean=True)."
+  ],
+  "last_verification": {
+    "timestamp_utc": "2026-12-11T22:03:24Z",
+    "command": "pytest",
+    "passed": true,
+    "summary": "16 passed, 1 warning (Starlette httpx deprecation) in 9.45s via .venv\\Scripts\\python.exe -m pytest -v"
+  },
+  "blockers": []
+}
