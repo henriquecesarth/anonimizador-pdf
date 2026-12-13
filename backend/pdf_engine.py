@@ -147,6 +147,8 @@ def preparar_pares_substituicao(
     pares_map: dict[str, str] = {}
 
     for item in substituicoes:
+        if not item.selecionado:
+            continue
         sub = item.substituto.strip()
         if not sub:
             continue

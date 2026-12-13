@@ -31,6 +31,22 @@ Protótipo local em Python 3.11+ + FastAPI para descoberta de PII em PDFs digita
 ```
 Acesse `http://127.0.0.1:8000` no navegador.
 
+### Controle de Acesso (Admin, Vouchers e Pix)
+- Criar/atualizar conta administradora via CLI (ou pelas variáveis `ADMIN_EMAIL` e `ADMIN_PASSWORD`):
+  ```bash
+  .venv/bin/python -m backend.auth_cli create-admin --email admin@exemplo.com --password "sua-senha"
+  ```
+- Gerar até 7 vouchers gratuitos via CLI (ou pelo Painel Admin na interface web):
+  ```bash
+  .venv/bin/python -m backend.auth_cli generate-vouchers --count 7
+  ```
+- Configurar chave Pix pessoal via CLI (ou pelo Painel Admin / variáveis `PIX_KEY`, `PIX_RECEIVER_NAME`, `PIX_CITY`, `PIX_INSTRUCTIONS`):
+  ```bash
+  .venv/bin/python -m backend.auth_cli set-pix --key "sua-chave-pix" --name "Seu Nome" --city "SUA CIDADE"
+  ```
+- Caminho do banco SQLite de contas/vouchers: `AUTH_DB_PATH` (padrão `data/auth.db`, fora do controle de versão).
+- Cookie seguro em produção HTTPS: definir `COOKIE_SECURE=1`.
+
 ### Testes
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -v

@@ -39,25 +39,62 @@
     }
 
     .container {
-      max-width: 980px;
-      margin: 32px auto;
+      max-width: 1020px;
+      margin: 28px auto;
       padding: 0 16px 48px;
     }
 
     header {
-      margin-bottom: 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .header-title {
+      flex: 1;
+      min-width: 260px;
     }
 
     h1 {
-      margin: 0 0 8px;
-      font-size: 1.65rem;
+      margin: 0 0 6px;
+      font-size: 1.6rem;
       letter-spacing: -0.01em;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.18rem;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
     }
 
     .subtitle {
       margin: 0;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
+    }
+
+    .user-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+    }
+
+    .user-email {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
     }
 
     .card {
@@ -95,12 +132,41 @@
       background: #fff;
     }
 
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid rgba(29, 78, 216, 0.25);
+      border-color: var(--primary);
+    }
+
+    input:disabled,
+    select:disabled {
+      background: #f1f5f9;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+
     button {
       cursor: pointer;
       border: none;
       border-radius: 8px;
       padding: 10px 18px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 600;
       transition: background 0.15s ease, opacity 0.15s ease;
     }
@@ -128,11 +194,25 @@
       background: #cbd5e1;
     }
 
+    .btn-ok {
+      background: #059669;
+      color: #fff;
+    }
+
+    .btn-ok:hover:not(:disabled) {
+      background: #047857;
+    }
+
     .btn-danger {
       background: #fee2e2;
       color: #991b1b;
       padding: 8px 12px;
       font-size: 0.85rem;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.84rem;
     }
 
     .alert {
@@ -147,7 +227,7 @@
     .alert-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-fg); }
     .alert-err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-fg); }
 
-    .hidden { display: none; }
+    .hidden { display: none !important; }
 
     .summary-bar {
       display: flex;
@@ -162,6 +242,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      align-items: center;
     }
 
     .pill {
@@ -169,15 +250,180 @@
       align-items: center;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       background: var(--badge-bg);
       color: var(--badge-fg);
     }
 
-    .pill-pessoa {
+    .pill-pessoa { background: var(--pessoa-bg); color: var(--pessoa-fg); }
+    .pill-ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .pill-err { background: var(--err-bg); color: var(--err-fg); }
+    .pill-excluded { background: #e2e8f0; color: #475569; }
+    .pill-auto { background: #dbeafe; color: #1e40af; }
+
+    /* Auth & Plans */
+    .auth-wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      padding: 8px 16px;
+    }
+
+    .tab-btn.active {
       background: var(--pessoa-bg);
-      color: var(--pessoa-fg);
+      color: var(--primary);
+      border-color: #c7d2fe;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 580px) {
+      .mode-switch { grid-template-columns: 1fr; }
+    }
+
+    .mode-option {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      background: #fff;
+      text-align: left;
+    }
+
+    .mode-option.selected {
+      border-color: var(--primary);
+      background: #f5f8ff;
+    }
+
+    .mode-option strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--text);
+    }
+
+    .mode-option span {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 10px 0 16px;
+    }
+
+    @media (max-width: 680px) {
+      .plans-grid { grid-template-columns: 1fr; }
+    }
+
+    .plan-card {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      background: #fff;
+      text-align: left;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .plan-card.selected {
+      border-color: var(--primary);
+      background: #f5f8ff;
+    }
+
+    .plan-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .plan-price {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 4px 0;
+    }
+
+    .plan-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .form-field {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .copy-box {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .mono-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      word-break: break-all;
+      flex: 1;
+    }
+
+    /* Tool selection & groups */
+    .selection-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .selection-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .selection-count {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
     }
 
     .group-item {
@@ -186,10 +432,37 @@
       padding: 16px;
       margin-bottom: 12px;
       background: #fff;
+      transition: opacity 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
     .group-item.is-pessoa {
       border-left: 4px solid var(--primary);
+    }
+
+    .group-item.is-excluded {
+      opacity: 0.62;
+      background: #f8fafc;
+      border-left-color: #cbd5e1;
+    }
+
+    .select-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      user-select: none;
+      margin-bottom: 8px;
+    }
+
+    .select-toggle input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
     }
 
     .group-top {
@@ -200,9 +473,7 @@
     }
 
     @media (max-width: 720px) {
-      .group-top {
-        grid-template-columns: 1fr;
-      }
+      .group-top { grid-template-columns: 1fr; }
     }
 
     .group-title {
@@ -226,27 +497,6 @@
       padding: 2px 8px;
       border-radius: 6px;
       border: 1px solid #e2e8f0;
-    }
-
-    .field-label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    input[type="text"] {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.94rem;
-    }
-
-    input[type="text"]:focus {
-      outline: 2px solid rgba(29, 78, 216, 0.25);
-      border-color: var(--primary);
     }
 
     details {
@@ -278,9 +528,7 @@
     }
 
     @media (max-width: 640px) {
-      .manual-row {
-        grid-template-columns: 1fr;
-      }
+      .manual-row { grid-template-columns: 1fr; }
     }
 
     .actions-footer {
@@ -291,78 +539,438 @@
       justify-content: flex-end;
       margin-top: 16px;
     }
+
+    /* Admin tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .admin-row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .admin-plan-select {
+      width: auto;
+      min-width: 135px;
+      padding: 6px 8px;
+      font-size: 0.82rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>Substituidor de Entidades em PDF Digital</h1>
-      <p class="subtitle">
-        Descoberta automática via <strong>anonimizador-dp</strong>, revisão humana sem tarja e redação real com reinserção estilizada via PyMuPDF.
-      </p>
-    </header>
-
-    <section class="card" id="upload-card">
-      <div class="privacy-note">
-        <strong>Escopo e Privacidade:</strong> funciona apenas em PDFs digitais (texto selecionável). O arquivo permanece somente em memória durante esta sessão e é descartado imediatamente após gerar o download, sem gravação em disco ou logs de conteúdo.
+      <div class="header-title">
+        <h1>Substituidor de Entidades em PDF Digital</h1>
+        <p class="subtitle">
+          Identifica nomes em PDFs digitais e substitui automaticamente por <strong>Nome 1, Nome 2, Nome 3…</strong> preservando o formato do documento.
+        </p>
       </div>
-      <form id="upload-form" class="upload-row">
-        <input id="pdf-file" type="file" accept="application/pdf,.pdf" required />
-        <button id="btn-analisar" type="submit" class="btn-primary">Analisar PDF</button>
-      </form>
-    </section>
+      <div id="user-bar" class="user-bar hidden">
+        <span id="user-email-label" class="user-email"></span>
+        <span id="user-plan-pill" class="pill"></span>
+        <button id="btn-toggle-admin" type="button" class="btn-secondary btn-sm hidden">Painel Admin</button>
+        <button id="btn-logout" type="button" class="btn-secondary btn-sm">Sair</button>
+      </div>
+    </header>
 
     <div id="status-banner" class="alert hidden" role="status"></div>
 
-    <section id="review-section" class="hidden">
+    <!-- =========================================================
+         TELA 1: LOGIN / CADASTRO (VOUCHER OU PIX)
+         ========================================================= -->
+    <section id="auth-section" class="auth-wrapper hidden">
+      <div class="card">
+        <div class="tabs">
+          <button id="tab-login" type="button" class="tab-btn active">Entrar</button>
+          <button id="tab-register" type="button" class="tab-btn">Criar conta</button>
+        </div>
+
+        <form id="login-form">
+          <div class="form-field">
+            <label class="field-label" for="login-email">E-mail</label>
+            <input id="login-email" type="email" autocomplete="email" required placeholder="voce@exemplo.com" />
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="login-password">Senha</label>
+            <input id="login-password" type="password" autocomplete="current-password" required placeholder="Sua senha" />
+          </div>
+          <button id="btn-login" type="submit" class="btn-primary" style="width: 100%;">Entrar</button>
+        </form>
+
+        <form id="register-form" class="hidden">
+          <div class="mode-switch">
+            <button id="mode-voucher" type="button" class="mode-option selected">
+              <strong>Tenho um voucher</strong>
+              <span>Informe seu código para liberar o acesso.</span>
+            </button>
+            <button id="mode-paid" type="button" class="mode-option">
+              <strong>Quero contratar via Pix</strong>
+              <span>Mensal (R$ 10), Anual (R$ 60) ou Único (R$ 120).</span>
+            </button>
+          </div>
+
+          <div id="register-voucher-box" class="form-field">
+            <label class="field-label" for="reg-voucher">Código do voucher</label>
+            <input id="reg-voucher" type="text" placeholder="Ex.: VCH-ABCD-1234" autocomplete="off" />
+          </div>
+
+          <div id="register-plans-box" class="hidden">
+            <span class="field-label">Escolha o plano:</span>
+            <div id="register-plans-grid" class="plans-grid"></div>
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="reg-email">E-mail</label>
+            <input id="reg-email" type="email" autocomplete="email" required placeholder="voce@exemplo.com" />
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="reg-password">Senha (mínimo 6 caracteres)</label>
+            <input id="reg-password" type="password" autocomplete="new-password" minlength="6" required placeholder="Crie uma senha" />
+          </div>
+
+          <button id="btn-register" type="submit" class="btn-primary" style="width: 100%;">Criar conta</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TELA 2: PAGAMENTO PIX / AGUARDANDO LIBERAÇÃO MANUAL
+         ========================================================= -->
+    <section id="pix-section" class="auth-wrapper hidden">
+      <div class="card">
+        <div class="summary-bar" style="margin-bottom: 10px;">
+          <h2 id="pix-heading" style="margin: 0;">Liberação de Acesso via Pix</h2>
+          <span id="pix-status-pill" class="pill pill-warn">Aguardando Pix</span>
+        </div>
+        <p id="pix-instructions-text" class="subtitle" style="margin-bottom: 14px;"></p>
+
+        <div class="form-field">
+          <span class="field-label">Plano selecionado (clique para alterar antes de pagar):</span>
+          <div id="pix-plans-grid" class="plans-grid"></div>
+        </div>
+
+        <div class="card" style="background: #f8fafc; margin-bottom: 14px; padding: 14px;">
+          <div class="meta-pills" style="margin-bottom: 10px;">
+            <span id="pix-amount-pill" class="pill pill-auto"></span>
+            <span id="pix-ref-pill" class="pill"></span>
+            <span id="pix-receiver-pill" class="pill"></span>
+          </div>
+
+          <div class="form-field">
+            <span class="field-label">Chave Pix:</span>
+            <div class="copy-box">
+              <div id="pix-key-box" class="mono-code">Chave Pix ainda não configurada pelo administrador.</div>
+              <button id="btn-copy-pix-key" type="button" class="btn-secondary btn-sm">Copiar chave</button>
+            </div>
+          </div>
+
+          <div id="pix-brcode-wrap" class="form-field hidden" style="margin-bottom: 0;">
+            <span class="field-label">Pix Copia e Cola (valor já preenchido):</span>
+            <div class="copy-box">
+              <div id="pix-brcode-box" class="mono-code"></div>
+              <button id="btn-copy-brcode" type="button" class="btn-primary btn-sm">Copiar código</button>
+            </div>
+          </div>
+        </div>
+
+        <form id="report-pix-form">
+          <div class="form-field">
+            <label class="field-label" for="pix-note">Observação opcional (ex.: nome no comprovante ou horário do Pix)</label>
+            <input id="pix-note" type="text" maxlength="160" placeholder="Ex.: Pix enviado às 14:30 por Maria" />
+          </div>
+          <div class="actions-footer" style="justify-content: space-between;">
+            <button id="btn-refresh-me" type="button" class="btn-secondary">Verificar se já foi liberado</button>
+            <button id="btn-report-pix" type="submit" class="btn-ok">Já fiz o Pix — avisar administrador</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TELA 3: FERRAMENTA SUBSTITUIDOR DE PDF (ACESSO ATIVO)
+         ========================================================= -->
+    <section id="tool-section" class="hidden">
+      <div class="card" id="upload-card">
+        <div class="privacy-note">
+          Envie um PDF digital (com texto selecionável). Seus documentos não ficam armazenados após o download.
+        </div>
+        <form id="upload-form" class="upload-row">
+          <input id="pdf-file" type="file" accept="application/pdf,.pdf" required />
+          <button id="btn-analisar" type="submit" class="btn-primary">Analisar PDF</button>
+        </form>
+      </div>
+
+      <section id="review-section" class="hidden">
+        <div class="card">
+          <div class="summary-bar">
+            <div class="meta-pills" id="meta-pills"></div>
+            <button id="btn-reset" type="button" class="btn-secondary">Nova Análise</button>
+          </div>
+          <div id="avisos-container"></div>
+          <p class="subtitle" style="margin-bottom: 12px;">
+            Todos os nomes identificados vêm marcados por padrão e recebem substitutos automáticos (<strong>Nome 1</strong>, <strong>Nome 2</strong>, <strong>Nome 3</strong>…). Desmarque o que não for nome ou não quiser alterar no documento.
+          </p>
+          <div id="selection-toolbar" class="selection-toolbar hidden">
+            <span id="selection-count" class="selection-count"></span>
+            <div class="selection-actions">
+              <button id="btn-select-all" type="button" class="btn-secondary btn-sm">Marcar todos</button>
+              <button id="btn-deselect-all" type="button" class="btn-secondary btn-sm">Desmarcar todos</button>
+            </div>
+          </div>
+          <div id="groups-container"></div>
+        </div>
+
+        <div class="card">
+          <div class="summary-bar" style="margin-bottom: 12px;">
+            <h2 style="margin: 0; font-size: 1.15rem;">Termos Manuais</h2>
+            <button id="btn-add-manual" type="button" class="btn-secondary">+ Adicionar termo manual</button>
+          </div>
+          <p class="subtitle" style="margin-bottom: 12px;">
+            Inclua aqui nomes, apelidos ou termos específicos que não foram sugeridos automaticamente. Se deixar o substituto em branco, ele receberá o próximo <strong>Nome N</strong> automaticamente.
+          </p>
+          <div id="manual-container"></div>
+
+          <div class="actions-footer">
+            <button id="btn-aplicar" type="button" class="btn-primary">
+              Aplicar Substituições e Baixar PDF
+            </button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- =========================================================
+         TELA 4: PAINEL ADMINISTRATIVO (VOUCHERS, PIX E USUÁRIOS)
+         ========================================================= -->
+    <section id="admin-section" class="hidden">
       <div class="card">
         <div class="summary-bar">
-          <div class="meta-pills" id="meta-pills"></div>
-          <button id="btn-reset" type="button" class="btn-secondary">Nova Análise</button>
+          <div>
+            <h2 style="margin: 0 0 4px;">Vouchers</h2>
+            <p id="admin-quota-text" class="subtitle"></p>
+          </div>
+          <div class="selection-actions">
+            <button id="btn-gen-one-voucher" type="button" class="btn-primary btn-sm">+ Gerar 1 voucher</button>
+            <button id="btn-gen-all-vouchers" type="button" class="btn-secondary btn-sm">Gerar vagas restantes</button>
+            <button id="btn-admin-refresh" type="button" class="btn-secondary btn-sm">Atualizar</button>
+          </div>
         </div>
-        <div id="avisos-container"></div>
-        <p class="subtitle" style="margin-bottom: 16px;">
-          Informe o texto substituto apenas nos itens que deseja alterar. Campos em branco permanecem inalterados no documento.
-        </p>
-        <div id="groups-container"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Status</th>
+                <th>Utilizado por</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="admin-vouchers-tbody"></tbody>
+          </table>
+        </div>
       </div>
 
       <div class="card">
-        <div class="summary-bar" style="margin-bottom: 12px;">
-          <h2 style="margin: 0; font-size: 1.15rem;">Termos Manuais</h2>
-          <button id="btn-add-manual" type="button" class="btn-secondary">+ Adicionar termo manual</button>
+        <div class="summary-bar" style="margin-bottom: 10px;">
+          <div>
+            <h2 style="margin: 0 0 4px;">Usuários e Liberações Pix</h2>
+            <p class="subtitle">Confirme o recebimento no seu Pix pessoal e clique em <strong>Liberar / Renovar</strong> para ativar a conta.</p>
+          </div>
         </div>
-        <p class="subtitle" style="margin-bottom: 12px;">
-          Inclua aqui nomes, apelidos ou termos específicos que não foram sugeridos automaticamente.
-        </p>
-        <div id="manual-container"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>E-mail</th>
+                <th>Status</th>
+                <th>Plano / Validade</th>
+                <th>Referência Pix / Aviso</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-tbody"></tbody>
+          </table>
+        </div>
+      </div>
 
-        <div class="actions-footer">
-          <button id="btn-aplicar" type="button" class="btn-primary">
-            Aplicar Substituições e Baixar PDF
-          </button>
-        </div>
+      <div class="card">
+        <h2>Configuração do Pix Pessoal</h2>
+        <p class="subtitle" style="margin-bottom: 14px;">
+          Defina sua chave Pix pessoal para que o sistema exiba automaticamente a chave e o código <strong>Pix Copia e Cola</strong> com o valor exato do plano.
+        </p>
+        <form id="admin-pix-form">
+          <div class="grid-2">
+            <div class="form-field">
+              <label class="field-label" for="cfg-pix-key">Chave Pix (CPF, e-mail, telefone ou aleatória)</label>
+              <input id="cfg-pix-key" type="text" maxlength="140" placeholder="Ex.: seuemail@exemplo.com ou chave aleatória" />
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="cfg-pix-name">Nome do recebedor</label>
+              <input id="cfg-pix-name" type="text" maxlength="60" placeholder="Seu nome" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-field">
+              <label class="field-label" for="cfg-pix-city">Cidade</label>
+              <input id="cfg-pix-city" type="text" maxlength="40" placeholder="Ex.: FORTALEZA" />
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="cfg-pix-instructions">Instruções para o usuário</label>
+              <input id="cfg-pix-instructions" type="text" maxlength="400" placeholder="Ex.: Faça o Pix e envie comprovante se desejar agilizar." />
+            </div>
+          </div>
+          <div class="actions-footer" style="margin-top: 8px;">
+            <button id="btn-save-pix-cfg" type="submit" class="btn-primary">Salvar configuração Pix</button>
+          </div>
+        </form>
       </div>
     </section>
   </div>
 
   <script>
     (() => {
+      // Elementos globais
+      const statusBanner = document.getElementById("status-banner");
+      const userBar = document.getElementById("user-bar");
+      const userEmailLabel = document.getElementById("user-email-label");
+      const userPlanPill = document.getElementById("user-plan-pill");
+      const btnToggleAdmin = document.getElementById("btn-toggle-admin");
+      const btnLogout = document.getElementById("btn-logout");
+
+      // Seções principais
+      const authSection = document.getElementById("auth-section");
+      const pixSection = document.getElementById("pix-section");
+      const toolSection = document.getElementById("tool-section");
+      const adminSection = document.getElementById("admin-section");
+
+      // Auth
+      const tabLogin = document.getElementById("tab-login");
+      const tabRegister = document.getElementById("tab-register");
+      const loginForm = document.getElementById("login-form");
+      const registerForm = document.getElementById("register-form");
+      const modeVoucherBtn = document.getElementById("mode-voucher");
+      const modePaidBtn = document.getElementById("mode-paid");
+      const registerVoucherBox = document.getElementById("register-voucher-box");
+      const registerPlansBox = document.getElementById("register-plans-box");
+      const registerPlansGrid = document.getElementById("register-plans-grid");
+      const regVoucherInput = document.getElementById("reg-voucher");
+
+      // Pix pending screen
+      const pixHeading = document.getElementById("pix-heading");
+      const pixStatusPill = document.getElementById("pix-status-pill");
+      const pixInstructionsText = document.getElementById("pix-instructions-text");
+      const pixPlansGrid = document.getElementById("pix-plans-grid");
+      const pixAmountPill = document.getElementById("pix-amount-pill");
+      const pixRefPill = document.getElementById("pix-ref-pill");
+      const pixReceiverPill = document.getElementById("pix-receiver-pill");
+      const pixKeyBox = document.getElementById("pix-key-box");
+      const btnCopyPixKey = document.getElementById("btn-copy-pix-key");
+      const pixBrcodeWrap = document.getElementById("pix-brcode-wrap");
+      const pixBrcodeBox = document.getElementById("pix-brcode-box");
+      const btnCopyBrcode = document.getElementById("btn-copy-brcode");
+      const reportPixForm = document.getElementById("report-pix-form");
+      const pixNoteInput = document.getElementById("pix-note");
+      const btnRefreshMe = document.getElementById("btn-refresh-me");
+
+      // Admin
+      const adminQuotaText = document.getElementById("admin-quota-text");
+      const btnGenOneVoucher = document.getElementById("btn-gen-one-voucher");
+      const btnGenAllVouchers = document.getElementById("btn-gen-all-vouchers");
+      const btnAdminRefresh = document.getElementById("btn-admin-refresh");
+      const adminVouchersTbody = document.getElementById("admin-vouchers-tbody");
+      const adminUsersTbody = document.getElementById("admin-users-tbody");
+      const adminPixForm = document.getElementById("admin-pix-form");
+      const cfgPixKey = document.getElementById("cfg-pix-key");
+      const cfgPixName = document.getElementById("cfg-pix-name");
+      const cfgPixCity = document.getElementById("cfg-pix-city");
+      const cfgPixInstructions = document.getElementById("cfg-pix-instructions");
+
+      // Ferramenta PDF
       const uploadForm = document.getElementById("upload-form");
       const pdfFileInput = document.getElementById("pdf-file");
       const btnAnalisar = document.getElementById("btn-analisar");
       const btnAplicar = document.getElementById("btn-aplicar");
       const btnAddManual = document.getElementById("btn-add-manual");
       const btnReset = document.getElementById("btn-reset");
-      const statusBanner = document.getElementById("status-banner");
+      const btnSelectAll = document.getElementById("btn-select-all");
+      const btnDeselectAll = document.getElementById("btn-deselect-all");
+      const selectionToolbar = document.getElementById("selection-toolbar");
+      const selectionCount = document.getElementById("selection-count");
       const reviewSection = document.getElementById("review-section");
       const metaPills = document.getElementById("meta-pills");
       const avisosContainer = document.getElementById("avisos-container");
       const groupsContainer = document.getElementById("groups-container");
       const manualContainer = document.getElementById("manual-container");
 
+      // Estado
+      let currentUser = null;
+      let availablePlans = [
+        { code: "monthly", label: "Mensal", price_brl: 10.0, duration_days: 30, description: "30 dias de acesso via Pix." },
+        { code: "annual", label: "Anual", price_brl: 60.0, duration_days: 365, description: "12 meses (economize 50%)." },
+        { code: "lifetime", label: "Pagamento Único (Vitalício)", price_brl: 120.0, duration_days: null, description: "Acesso permanente." },
+      ];
+      let registerMode = "voucher";
+      let selectedRegisterPlan = "monthly";
+      let selectedPixPlan = "monthly";
+      let adminViewOpen = false;
+      let adminRemainingVouchers = 0;
+
       let currentSessionId = null;
       let currentGroups = [];
+      let groupElements = new Map();
+      let keepAliveTimer = null;
+
+      function stopKeepAlive() {
+        if (keepAliveTimer !== null) {
+          clearInterval(keepAliveTimer);
+          keepAliveTimer = null;
+        }
+      }
+
+      function startKeepAlive() {
+        stopKeepAlive();
+        keepAliveTimer = setInterval(() => {
+          if (!currentSessionId) {
+            stopKeepAlive();
+            return;
+          }
+          fetch("/api/health", { cache: "no-store" }).catch(() => {});
+        }, 120000);
+      }
 
       function showBanner(kind, message) {
         statusBanner.className = `alert alert-${kind}`;
@@ -382,13 +990,703 @@
         return span;
       }
 
+      function formatBRL(value) {
+        return `R$ ${Number(value).toFixed(2).replace(".", ",")}`;
+      }
+
+      function formatDateBR(isoStr) {
+        if (!isoStr) return "Sem expiração";
+        const d = new Date(isoStr);
+        if (Number.isNaN(d.getTime())) return isoStr;
+        return d.toLocaleDateString("pt-BR");
+      }
+
+      async function copyText(text, label) {
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+          showBanner("ok", `${label} copiado para a área de transferência.`);
+        } catch {
+          showBanner("warn", "Não foi possível copiar automaticamente. Selecione e copie manualmente.");
+        }
+      }
+
+      // =========================================================
+      // RENDERIZAÇÃO DE PLANOS E AUTENTICAÇÃO
+      // =========================================================
+
+      function renderPlanCards(container, activeCode, onSelect) {
+        container.replaceChildren();
+        availablePlans.forEach((plan) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `plan-card ${plan.code === activeCode ? "selected" : ""}`;
+
+          const name = document.createElement("div");
+          name.className = "plan-name";
+          name.textContent = plan.label;
+
+          const price = document.createElement("div");
+          price.className = "plan-price";
+          price.textContent = formatBRL(plan.price_brl);
+
+          const desc = document.createElement("div");
+          desc.className = "plan-desc";
+          desc.textContent = plan.description;
+
+          btn.appendChild(name);
+          btn.appendChild(price);
+          btn.appendChild(desc);
+          btn.addEventListener("click", () => onSelect(plan.code));
+          container.appendChild(btn);
+        });
+      }
+
+      function setRegisterMode(mode) {
+        registerMode = mode;
+        modeVoucherBtn.classList.toggle("selected", mode === "voucher");
+        modePaidBtn.classList.toggle("selected", mode === "paid");
+        registerVoucherBox.classList.toggle("hidden", mode !== "voucher");
+        registerPlansBox.classList.toggle("hidden", mode !== "paid");
+        regVoucherInput.required = mode === "voucher";
+      }
+
+      function setAuthTab(tab) {
+        const isLogin = tab === "login";
+        tabLogin.classList.toggle("active", isLogin);
+        tabRegister.classList.toggle("active", !isLogin);
+        loginForm.classList.toggle("hidden", !isLogin);
+        registerForm.classList.toggle("hidden", isLogin);
+        hideBanner();
+      }
+
+      tabLogin.addEventListener("click", () => setAuthTab("login"));
+      tabRegister.addEventListener("click", () => setAuthTab("register"));
+      modeVoucherBtn.addEventListener("click", () => setRegisterMode("voucher"));
+      modePaidBtn.addEventListener("click", () => setRegisterMode("paid"));
+
+      async function loadPlansOverview() {
+        try {
+          const resp = await fetch("/api/auth/plans");
+          if (!resp.ok) return;
+          const data = await resp.json();
+          if (Array.isArray(data.plans) && data.plans.length) {
+            availablePlans = data.plans;
+          }
+          renderRegisterPlans();
+        } catch {
+          // Usa defaults locais
+        }
+      }
+
+      function renderRegisterPlans() {
+        renderPlanCards(registerPlansGrid, selectedRegisterPlan, (code) => {
+          selectedRegisterPlan = code;
+          renderRegisterPlans();
+        });
+      }
+
+      function applyPixDetailsToUI(pix) {
+        if (!pix) return;
+        selectedPixPlan = pix.plan_code;
+        pixInstructionsText.textContent = pix.instructions;
+        pixAmountPill.textContent = `${pix.plan_label} · ${formatBRL(pix.amount_brl)}`;
+        pixRefPill.textContent = `Referência: ${pix.payment_ref}`;
+        pixReceiverPill.textContent = `Favorecido: ${pix.receiver_name}`;
+
+        if (pix.pix_key) {
+          pixKeyBox.textContent = pix.pix_key;
+          btnCopyPixKey.disabled = false;
+        } else {
+          pixKeyBox.textContent = "Chave Pix ainda não configurada pelo administrador.";
+          btnCopyPixKey.disabled = true;
+        }
+
+        if (pix.copia_e_cola) {
+          pixBrcodeBox.textContent = pix.copia_e_cola;
+          pixBrcodeWrap.classList.remove("hidden");
+        } else {
+          pixBrcodeBox.textContent = "";
+          pixBrcodeWrap.classList.add("hidden");
+        }
+
+        renderPlanCards(pixPlansGrid, selectedPixPlan, async (code) => {
+          selectedPixPlan = code;
+          try {
+            const resp = await fetch(`/api/auth/pix-preview?plan=${encodeURIComponent(code)}`);
+            if (resp.ok) {
+              const updatedPix = await resp.json();
+              applyPixDetailsToUI(updatedPix);
+            }
+          } catch {
+            // Ignora erro transitório
+          }
+        });
+      }
+
+      function updateViewForUser(user) {
+        currentUser = user;
+        authSection.classList.add("hidden");
+        pixSection.classList.add("hidden");
+        toolSection.classList.add("hidden");
+        adminSection.classList.add("hidden");
+
+        if (!user) {
+          userBar.classList.add("hidden");
+          authSection.classList.remove("hidden");
+          adminViewOpen = false;
+          resetState(true);
+          renderRegisterPlans();
+          return;
+        }
+
+        userBar.classList.remove("hidden");
+        userEmailLabel.textContent = user.email;
+        btnToggleAdmin.classList.toggle("hidden", !user.is_admin);
+        btnToggleAdmin.textContent = adminViewOpen ? "Voltar ao Substituidor" : "Painel Admin";
+
+        let pillText = user.plan_label;
+        let pillClass = "pill-ok";
+        if (user.is_admin) {
+          pillText = "Administrador";
+          pillClass = "pill-pessoa";
+        } else if (user.effective_status === "pending_payment") {
+          pillText = "Aguardando Pix";
+          pillClass = "pill-warn";
+        } else if (user.effective_status === "expired") {
+          pillText = "Plano expirado";
+          pillClass = "pill-err";
+        } else if (user.access_expires_at) {
+          pillText = `${user.plan_label} · até ${formatDateBR(user.access_expires_at)}`;
+        }
+        userPlanPill.className = `pill ${pillClass}`;
+        userPlanPill.textContent = pillText;
+
+        if (user.is_admin && adminViewOpen) {
+          adminSection.classList.remove("hidden");
+          loadAdminOverview();
+          return;
+        }
+
+        if (user.can_use_tool) {
+          toolSection.classList.remove("hidden");
+          return;
+        }
+
+        // Conta pendente ou expirada -> tela Pix
+        pixSection.classList.remove("hidden");
+        const isExpired = user.effective_status === "expired";
+        pixHeading.textContent = isExpired ? "Renovação de Acesso via Pix" : "Liberação de Acesso via Pix";
+        if (user.payment_reported_at) {
+          pixStatusPill.className = "pill pill-auto";
+          pixStatusPill.textContent = "Pix informado — aguardando confirmação";
+        } else {
+          pixStatusPill.className = "pill pill-warn";
+          pixStatusPill.textContent = isExpired ? "Plano expirado" : "Aguardando pagamento Pix";
+        }
+        pixNoteInput.value = user.payment_note || "";
+        if (user.pix_payment) {
+          applyPixDetailsToUI(user.pix_payment);
+        }
+      }
+
+      async function checkCurrentSession() {
+        await loadPlansOverview();
+        try {
+          const resp = await fetch("/api/auth/me");
+          if (resp.ok) {
+            const user = await resp.json();
+            updateViewForUser(user);
+            return;
+          }
+        } catch {
+          // Segue deslogado
+        }
+        updateViewForUser(null);
+      }
+
+      loginForm.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        hideBanner();
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-password").value;
+        try {
+          const resp = await fetch("/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password }),
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) throw new Error(data.detail || `Erro HTTP ${resp.status}`);
+          loginForm.reset();
+          adminViewOpen = false;
+          updateViewForUser(data);
+        } catch (err) {
+          showBanner("err", err.message || "Falha ao entrar.");
+        }
+      });
+
+      registerForm.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        hideBanner();
+        const email = document.getElementById("reg-email").value.trim();
+        const password = document.getElementById("reg-password").value;
+        const payload = { email, password };
+        if (registerMode === "voucher") {
+          payload.voucher_code = regVoucherInput.value.trim();
+        } else {
+          payload.plan = selectedRegisterPlan;
+        }
+
+        try {
+          const resp = await fetch("/api/auth/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) throw new Error(data.detail || `Erro HTTP ${resp.status}`);
+          registerForm.reset();
+          adminViewOpen = false;
+          updateViewForUser(data);
+          if (data.can_use_tool) {
+            showBanner("ok", "Voucher validado! Seu acesso já está liberado.");
+          } else {
+            showBanner("warn", "Conta criada! Realize o Pix abaixo e clique em 'Já fiz o Pix' para o administrador liberar seu acesso.");
+          }
+        } catch (err) {
+          showBanner("err", err.message || "Falha ao criar conta.");
+        }
+      });
+
+      btnLogout.addEventListener("click", async () => {
+        await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+        hideBanner();
+        updateViewForUser(null);
+      });
+
+      btnToggleAdmin.addEventListener("click", () => {
+        if (!currentUser || !currentUser.is_admin) return;
+        adminViewOpen = !adminViewOpen;
+        hideBanner();
+        updateViewForUser(currentUser);
+      });
+
+      btnCopyPixKey.addEventListener("click", () => copyText(pixKeyBox.textContent.trim(), "Chave Pix"));
+      btnCopyBrcode.addEventListener("click", () => copyText(pixBrcodeBox.textContent.trim(), "Pix Copia e Cola"));
+
+      btnRefreshMe.addEventListener("click", async () => {
+        hideBanner();
+        const resp = await fetch("/api/auth/me");
+        if (!resp.ok) {
+          updateViewForUser(null);
+          return;
+        }
+        const user = await resp.json();
+        updateViewForUser(user);
+        if (user.can_use_tool) {
+          showBanner("ok", "Seu acesso foi liberado! Você já pode usar o substituidor de PDF.");
+        } else {
+          showBanner("warn", "Seu acesso ainda está aguardando a confirmação manual do administrador.");
+        }
+      });
+
+      reportPixForm.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        hideBanner();
+        try {
+          const resp = await fetch("/api/auth/report-payment", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              plan: selectedPixPlan,
+              note: pixNoteInput.value.trim(),
+            }),
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) throw new Error(data.detail || `Erro HTTP ${resp.status}`);
+          updateViewForUser(data);
+          showBanner("ok", "Aviso de pagamento registrado! Assim que o administrador confirmar no Pix, seu acesso será liberado.");
+        } catch (err) {
+          showBanner("err", err.message || "Falha ao registrar aviso de Pix.");
+        }
+      });
+
+      // =========================================================
+      // PAINEL ADMIN
+      // =========================================================
+
+      async function loadAdminOverview() {
+        try {
+          const resp = await fetch("/api/admin/overview");
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) throw new Error(data.detail || `Erro HTTP ${resp.status}`);
+
+          const q = data.quota;
+          adminRemainingVouchers = q.remaining_to_generate;
+          adminQuotaText.textContent =
+            `${q.used} usado(s) · ${q.available} disponível(is) · ${q.remaining_to_generate} restante(s)`;
+          btnGenOneVoucher.disabled = q.remaining_to_generate < 1;
+          btnGenAllVouchers.disabled = q.remaining_to_generate < 1;
+          btnGenAllVouchers.textContent =
+            q.remaining_to_generate > 0
+              ? `Gerar ${q.remaining_to_generate} restante(s)`
+              : "Sem vouchers restantes";
+
+          renderAdminVouchers(data.vouchers || []);
+          renderAdminUsers(data.users || [], data.plans || availablePlans);
+
+          if (data.pix_config) {
+            cfgPixKey.value = data.pix_config.pix_key || "";
+            cfgPixName.value = data.pix_config.receiver_name || "";
+            cfgPixCity.value = data.pix_config.city || "";
+            cfgPixInstructions.value = data.pix_config.instructions || "";
+          }
+        } catch (err) {
+          showBanner("err", err.message || "Falha ao carregar painel administrativo.");
+        }
+      }
+
+      function renderAdminVouchers(vouchers) {
+        adminVouchersTbody.replaceChildren();
+        if (!vouchers.length) {
+          const tr = document.createElement("tr");
+          const td = document.createElement("td");
+          td.colSpan = 4;
+          td.className = "subtitle";
+          td.textContent = "Nenhum voucher gerado ainda. Clique em '+ Gerar 1 voucher' ou 'Gerar vagas restantes'.";
+          tr.appendChild(td);
+          adminVouchersTbody.appendChild(tr);
+          return;
+        }
+
+        vouchers.forEach((v) => {
+          const tr = document.createElement("tr");
+
+          const tdCode = document.createElement("td");
+          const codeSpan = document.createElement("code");
+          codeSpan.style.fontWeight = "700";
+          codeSpan.textContent = v.code;
+          tdCode.appendChild(codeSpan);
+
+          const tdStatus = document.createElement("td");
+          const statusMap = {
+            available: ["Disponível", "pill-ok"],
+            used: ["Utilizado", "pill-auto"],
+            revoked: ["Revogado", "pill-excluded"],
+          };
+          const [sLabel, sClass] = statusMap[v.status] || [v.status, ""];
+          tdStatus.appendChild(createPill(sLabel, sClass));
+
+          const tdUser = document.createElement("td");
+          tdUser.textContent = v.used_by_email || "—";
+
+          const tdActions = document.createElement("td");
+          const actions = document.createElement("div");
+          actions.className = "admin-row-actions";
+
+          if (v.status === "available") {
+            const btnCopy = document.createElement("button");
+            btnCopy.type = "button";
+            btnCopy.className = "btn-secondary btn-sm";
+            btnCopy.textContent = "Copiar";
+            btnCopy.addEventListener("click", () => copyText(v.code, "Voucher"));
+            actions.appendChild(btnCopy);
+
+            const btnRevoke = document.createElement("button");
+            btnRevoke.type = "button";
+            btnRevoke.className = "btn-danger btn-sm";
+            btnRevoke.textContent = "Revogar";
+            btnRevoke.addEventListener("click", async () => {
+              hideBanner();
+              const resp = await fetch(`/api/admin/vouchers/${v.id}/revoke`, { method: "POST" });
+              const res = await resp.json().catch(() => ({}));
+              if (!resp.ok) {
+                showBanner("err", res.detail || "Falha ao revogar voucher.");
+                return;
+              }
+              showBanner("ok", "Voucher revogado com sucesso.");
+              loadAdminOverview();
+            });
+            actions.appendChild(btnRevoke);
+          } else {
+            tdActions.textContent = "—";
+          }
+          if (actions.childNodes.length) tdActions.appendChild(actions);
+
+          tr.appendChild(tdCode);
+          tr.appendChild(tdStatus);
+          tr.appendChild(tdUser);
+          tr.appendChild(tdActions);
+          adminVouchersTbody.appendChild(tr);
+        });
+      }
+
+      function renderAdminUsers(users, plans) {
+        adminUsersTbody.replaceChildren();
+        users.forEach((u) => {
+          const tr = document.createElement("tr");
+
+          const tdEmail = document.createElement("td");
+          tdEmail.textContent = u.email;
+
+          const tdStatus = document.createElement("td");
+          const stMap = {
+            active: ["Ativo", "pill-ok"],
+            pending_payment: ["Pendente Pix", "pill-warn"],
+            expired: ["Expirado", "pill-err"],
+            blocked: ["Bloqueado", "pill-err"],
+          };
+          const [stLabel, stClass] = stMap[u.effective_status] || [u.effective_status, ""];
+          tdStatus.appendChild(createPill(stLabel, stClass));
+
+          const tdPlan = document.createElement("td");
+          tdPlan.textContent = u.access_expires_at
+            ? `${u.plan_label} (até ${formatDateBR(u.access_expires_at)})`
+            : u.plan_label;
+
+          const tdRef = document.createElement("td");
+          const refParts = [];
+          if (u.payment_ref) refParts.push(u.payment_ref);
+          if (u.payment_reported_at) refParts.push("Pix avisado");
+          if (u.payment_note) refParts.push(`"${u.payment_note}"`);
+          tdRef.textContent = refParts.length ? refParts.join(" · ") : "—";
+
+          const tdActions = document.createElement("td");
+          if (u.is_admin) {
+            tdActions.appendChild(createPill("Admin", "pill-pessoa"));
+          } else {
+            const actions = document.createElement("div");
+            actions.className = "admin-row-actions";
+
+            const sel = document.createElement("select");
+            sel.className = "admin-plan-select";
+            plans.forEach((p) => {
+              const opt = document.createElement("option");
+              opt.value = p.code;
+              opt.textContent = `${p.label} (${formatBRL(p.price_brl)})`;
+              if (u.plan === p.code) opt.selected = true;
+              sel.appendChild(opt);
+            });
+
+            const btnApprove = document.createElement("button");
+            btnApprove.type = "button";
+            btnApprove.className = "btn-ok btn-sm";
+            btnApprove.textContent = u.effective_status === "pending_payment" ? "Liberar acesso" : "Renovar / Alterar";
+            btnApprove.addEventListener("click", async () => {
+              hideBanner();
+              const resp = await fetch(`/api/admin/users/${u.id}/approve`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ plan: sel.value }),
+              });
+              const res = await resp.json().catch(() => ({}));
+              if (!resp.ok) {
+                showBanner("err", res.detail || "Falha ao liberar acesso.");
+                return;
+              }
+              showBanner("ok", `Acesso de ${u.email} atualizado (${res.plan_label}).`);
+              loadAdminOverview();
+            });
+
+            const btnBlock = document.createElement("button");
+            btnBlock.type = "button";
+            btnBlock.className = u.status === "blocked" ? "btn-secondary btn-sm" : "btn-danger btn-sm";
+            btnBlock.textContent = u.status === "blocked" ? "Reativar" : "Bloquear";
+            btnBlock.addEventListener("click", async () => {
+              hideBanner();
+              const targetStatus = u.status === "blocked" ? "active" : "blocked";
+              const resp = await fetch(`/api/admin/users/${u.id}/status`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ status: targetStatus }),
+              });
+              const res = await resp.json().catch(() => ({}));
+              if (!resp.ok) {
+                showBanner("err", res.detail || "Falha ao atualizar status.");
+                return;
+              }
+              showBanner("ok", `Conta ${u.email} agora está ${targetStatus === "blocked" ? "bloqueada" : "ativa"}.`);
+              loadAdminOverview();
+            });
+
+            actions.appendChild(sel);
+            actions.appendChild(btnApprove);
+            actions.appendChild(btnBlock);
+            tdActions.appendChild(actions);
+          }
+
+          tr.appendChild(tdEmail);
+          tr.appendChild(tdStatus);
+          tr.appendChild(tdPlan);
+          tr.appendChild(tdRef);
+          tr.appendChild(tdActions);
+          adminUsersTbody.appendChild(tr);
+        });
+      }
+
+      async function gerarVouchers(count) {
+        hideBanner();
+        const resp = await fetch("/api/admin/vouchers", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ count }),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          showBanner("err", data.detail || "Falha ao gerar vouchers.");
+          return;
+        }
+        showBanner("ok", `${data.length} voucher(s) gerado(s) com sucesso.`);
+        loadAdminOverview();
+      }
+
+      btnGenOneVoucher.addEventListener("click", () => gerarVouchers(1));
+      btnGenAllVouchers.addEventListener("click", () => {
+        if (adminRemainingVouchers > 0) gerarVouchers(adminRemainingVouchers);
+      });
+      btnAdminRefresh.addEventListener("click", () => {
+        hideBanner();
+        loadAdminOverview();
+      });
+
+      adminPixForm.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        hideBanner();
+        const resp = await fetch("/api/admin/pix-config", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            pix_key: cfgPixKey.value.trim(),
+            receiver_name: cfgPixName.value.trim(),
+            city: cfgPixCity.value.trim(),
+            instructions: cfgPixInstructions.value.trim(),
+          }),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          showBanner("err", data.detail || "Falha ao salvar configuração Pix.");
+          return;
+        }
+        showBanner("ok", "Configuração Pix salva com sucesso.");
+      });
+
+      // =========================================================
+      // FERRAMENTA SUBSTITUIDOR DE PDF
+      // =========================================================
+
+      function proximoNomeDisponivel(usados, contadorObj) {
+        while (usados.has(`nome ${contadorObj.n}`)) {
+          contadorObj.n += 1;
+        }
+        const label = `Nome ${contadorObj.n}`;
+        usados.add(label.toLowerCase());
+        contadorObj.n += 1;
+        return label;
+      }
+
+      function coletarUsadosCustomizados() {
+        const usados = new Set();
+        currentGroups.forEach((g) => {
+          if (g.selecionado && g.customizado) {
+            const val = (g.substituto || "").trim().toLowerCase();
+            if (val) usados.add(val);
+          }
+        });
+        manualContainer.querySelectorAll(".manual-row").forEach((row) => {
+          const termo = row.querySelector(".manual-termo").value.trim();
+          const sub = row.querySelector(".manual-sub").value.trim();
+          if (termo && sub) {
+            usados.add(sub.toLowerCase());
+          }
+        });
+        return usados;
+      }
+
+      function sincronizarSelecaoEAutomaticos() {
+        const usados = coletarUsadosCustomizados();
+        const contador = { n: 1 };
+        let totalSelecionados = 0;
+
+        currentGroups.forEach((grupo) => {
+          if (grupo.selecionado) {
+            totalSelecionados += 1;
+            if (!grupo.customizado) {
+              grupo.substituto = proximoNomeDisponivel(usados, contador);
+            }
+          }
+
+          const refs = groupElements.get(grupo.id);
+          if (!refs) return;
+
+          refs.checkbox.checked = Boolean(grupo.selecionado);
+          refs.card.classList.toggle("is-excluded", !grupo.selecionado);
+          refs.input.disabled = !grupo.selecionado;
+          refs.toggleLabelText.textContent = grupo.selecionado
+            ? "Substituir este nome"
+            : "Não substituir (manter original)";
+
+          if (grupo.selecionado) {
+            refs.input.placeholder = "Digite um substituto ou mantenha o automático";
+            if (refs.input.value !== grupo.substituto) {
+              refs.input.value = grupo.substituto;
+            }
+            refs.statusPill.textContent = `→ ${grupo.substituto || "sem substituto"}`;
+            refs.statusPill.className = "pill pill-auto";
+          } else {
+            refs.input.placeholder = "Mantido original no documento";
+            if (!grupo.customizado) {
+              refs.input.value = "";
+            }
+            refs.statusPill.textContent = "Mantido original";
+            refs.statusPill.className = "pill pill-excluded";
+          }
+        });
+
+        if (currentGroups.length > 0) {
+          selectionToolbar.classList.remove("hidden");
+          selectionCount.textContent = `${totalSelecionados} de ${currentGroups.length} selecionado(s) para substituição`;
+          btnSelectAll.disabled = totalSelecionados === currentGroups.length;
+          btnDeselectAll.disabled = totalSelecionados === 0;
+        } else {
+          selectionToolbar.classList.add("hidden");
+          selectionCount.textContent = "";
+        }
+
+        const manualRows = Array.from(manualContainer.querySelectorAll(".manual-row"));
+        manualRows.forEach((row) => {
+          const inputTermo = row.querySelector(".manual-termo");
+          const inputSub = row.querySelector(".manual-sub");
+          const termoVal = inputTermo.value.trim();
+          const subVal = inputSub.value.trim();
+          if (subVal) {
+            inputSub.placeholder = "Substituto desejado";
+          } else if (termoVal) {
+            const sugestao = proximoNomeDisponivel(usados, contador);
+            inputSub.placeholder = `Automático: ${sugestao} (ou digite)`;
+          }
+        });
+        const previewProximo = proximoNomeDisponivel(new Set(usados), { n: contador.n });
+        manualRows.forEach((row) => {
+          const inputTermo = row.querySelector(".manual-termo");
+          const inputSub = row.querySelector(".manual-sub");
+          if (!inputTermo.value.trim() && !inputSub.value.trim()) {
+            inputSub.placeholder = `Automático: ${previewProximo} (ou digite)`;
+          }
+        });
+      }
+
       function resetState(keepBanner = false) {
+        stopKeepAlive();
         currentSessionId = null;
         currentGroups = [];
+        groupElements = new Map();
         metaPills.replaceChildren();
         avisosContainer.replaceChildren();
         groupsContainer.replaceChildren();
         manualContainer.replaceChildren();
+        selectionToolbar.classList.add("hidden");
+        selectionCount.textContent = "";
         reviewSection.classList.add("hidden");
         uploadForm.reset();
         if (!keepBanner) hideBanner();
@@ -396,11 +1694,13 @@
 
       function renderGroups(grupos) {
         groupsContainer.replaceChildren();
+        groupElements = new Map();
         if (!grupos.length) {
           const empty = document.createElement("p");
           empty.className = "subtitle";
           empty.textContent = "Nenhum nome de pessoa detectado automaticamente. Você pode adicionar nomes ou termos manualmente abaixo.";
           groupsContainer.appendChild(empty);
+          sincronizarSelecaoEAutomaticos();
           return;
         }
 
@@ -412,10 +1712,32 @@
           top.className = "group-top";
 
           const left = document.createElement("div");
+
+          const toggleLabel = document.createElement("label");
+          toggleLabel.className = "select-toggle";
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.id = `chk-${grupo.id}`;
+          checkbox.checked = Boolean(grupo.selecionado);
+          const toggleLabelText = document.createElement("span");
+          toggleLabelText.textContent = "Substituir este nome";
+          checkbox.addEventListener("change", () => {
+            grupo.selecionado = checkbox.checked;
+            if (grupo.selecionado && !(grupo.substituto || "").trim()) {
+              grupo.customizado = false;
+            }
+            sincronizarSelecaoEAutomaticos();
+          });
+          toggleLabel.appendChild(checkbox);
+          toggleLabel.appendChild(toggleLabelText);
+          left.appendChild(toggleLabel);
+
           const pillsRow = document.createElement("div");
           pillsRow.className = "meta-pills";
           pillsRow.appendChild(createPill(grupo.tipo, grupo.tipo === "PESSOA" ? "pill-pessoa" : ""));
           pillsRow.appendChild(createPill(`${grupo.total_ocorrencias} ocorrência(s)`));
+          const statusPill = createPill("", "pill-auto");
+          pillsRow.appendChild(statusPill);
           left.appendChild(pillsRow);
 
           const title = document.createElement("div");
@@ -455,15 +1777,17 @@
           const label = document.createElement("label");
           label.className = "field-label";
           label.setAttribute("for", `sub-${grupo.id}`);
-          label.textContent = "Substituir por (opcional):";
+          label.textContent = "Substituir por:";
 
           const input = document.createElement("input");
           input.type = "text";
           input.id = `sub-${grupo.id}`;
-          input.placeholder = "Deixe em branco para manter original";
+          input.placeholder = "Digite um substituto ou mantenha o automático";
           input.value = grupo.substituto || "";
           input.addEventListener("input", (ev) => {
             grupo.substituto = ev.target.value;
+            grupo.customizado = true;
+            sincronizarSelecaoEAutomaticos();
           });
 
           right.appendChild(label);
@@ -473,7 +1797,17 @@
           top.appendChild(right);
           card.appendChild(top);
           groupsContainer.appendChild(card);
+
+          groupElements.set(grupo.id, {
+            card,
+            checkbox,
+            toggleLabelText,
+            input,
+            statusPill,
+          });
         });
+
+        sincronizarSelecaoEAutomaticos();
       }
 
       function addManualRow(termo = "", substituto = "") {
@@ -485,27 +1819,46 @@
         inputTermo.className = "manual-termo";
         inputTermo.placeholder = "Termo original exato no PDF";
         inputTermo.value = termo;
+        inputTermo.addEventListener("input", sincronizarSelecaoEAutomaticos);
 
         const inputSub = document.createElement("input");
         inputSub.type = "text";
         inputSub.className = "manual-sub";
-        inputSub.placeholder = "Substituto desejado";
+        inputSub.placeholder = "Automático (ou digite)";
         inputSub.value = substituto;
+        inputSub.addEventListener("input", sincronizarSelecaoEAutomaticos);
 
         const btnRemove = document.createElement("button");
         btnRemove.type = "button";
         btnRemove.className = "btn-danger";
         btnRemove.textContent = "Remover";
-        btnRemove.addEventListener("click", () => row.remove());
+        btnRemove.addEventListener("click", () => {
+          row.remove();
+          sincronizarSelecaoEAutomaticos();
+        });
 
         row.appendChild(inputTermo);
         row.appendChild(inputSub);
         row.appendChild(btnRemove);
         manualContainer.appendChild(row);
+        sincronizarSelecaoEAutomaticos();
       }
 
       btnAddManual.addEventListener("click", () => addManualRow());
       btnReset.addEventListener("click", () => resetState(false));
+      btnSelectAll.addEventListener("click", () => {
+        currentGroups.forEach((g) => {
+          g.selecionado = true;
+          if (!(g.substituto || "").trim()) g.customizado = false;
+        });
+        sincronizarSelecaoEAutomaticos();
+      });
+      btnDeselectAll.addEventListener("click", () => {
+        currentGroups.forEach((g) => {
+          g.selecionado = false;
+        });
+        sincronizarSelecaoEAutomaticos();
+      });
 
       uploadForm.addEventListener("submit", async (ev) => {
         ev.preventDefault();
@@ -528,6 +1881,12 @@
             body: formData,
           });
 
+          if (resp.status === 401 || resp.status === 403) {
+            await checkCurrentSession();
+            const errData = await resp.json().catch(() => ({}));
+            throw new Error(errData.detail || "Seu acesso precisa ser liberado.");
+          }
+
           if (!resp.ok) {
             const errData = await resp.json().catch(() => ({}));
             throw new Error(errData.detail || `Erro HTTP ${resp.status}`);
@@ -535,12 +1894,16 @@
 
           const data = await resp.json();
           currentSessionId = data.session_id;
-          currentGroups = data.grupos || [];
+          startKeepAlive();
+          currentGroups = (data.grupos || []).map((g) => ({
+            ...g,
+            selecionado: g.selecionado !== false,
+            customizado: false,
+          }));
 
           metaPills.replaceChildren(
-            createPill(`Detector: ${data.detector_ativo}`),
             createPill(`${data.total_paginas} página(s)`),
-            createPill(`${currentGroups.length} pessoa(s) encontrada(s)`)
+            createPill(`${currentGroups.length} nome(s) encontrado(s)`)
           );
 
           avisosContainer.replaceChildren();
@@ -551,8 +1914,8 @@
             avisosContainer.appendChild(box);
           });
 
-          renderGroups(currentGroups);
           manualContainer.replaceChildren();
+          renderGroups(currentGroups);
           addManualRow();
           reviewSection.classList.remove("hidden");
           btnAplicar.disabled = false;
@@ -571,24 +1934,41 @@
         }
 
         const substituicoes = currentGroups
-          .filter((g) => (g.substituto || "").trim().length > 0)
+          .filter((g) => g.selecionado && (g.substituto || "").trim().length > 0)
           .map((g) => ({
             id: g.id,
             variacoes: g.variacoes,
             substituto: g.substituto.trim(),
+            selecionado: true,
           }));
 
-        const termos_manuais = [];
-        manualContainer.querySelectorAll(".manual-row").forEach((row) => {
+        const usados = new Set(substituicoes.map((s) => s.substituto.toLowerCase()));
+        const manualRows = Array.from(manualContainer.querySelectorAll(".manual-row"));
+        manualRows.forEach((row) => {
           const termo = row.querySelector(".manual-termo").value.trim();
-          const substituto = row.querySelector(".manual-sub").value.trim();
-          if (termo && substituto) {
-            termos_manuais.push({ termo, substituto });
+          const sub = row.querySelector(".manual-sub").value.trim();
+          if (termo && sub) {
+            usados.add(sub.toLowerCase());
           }
         });
 
+        const contadorManual = { n: 1 };
+        const termos_manuais = [];
+        manualRows.forEach((row) => {
+          const termo = row.querySelector(".manual-termo").value.trim();
+          const subDigitado = row.querySelector(".manual-sub").value.trim();
+          if (!termo) return;
+          const substituto = subDigitado || proximoNomeDisponivel(usados, contadorManual);
+          termos_manuais.push({ termo, substituto });
+        });
+
+        if (substituicoes.length === 0 && termos_manuais.length === 0) {
+          showBanner("warn", "Marque pelo menos um nome ou informe um termo manual para substituir.");
+          return;
+        }
+
         btnAplicar.disabled = true;
-        btnAplicar.textContent = "Aplicando redação...";
+        btnAplicar.textContent = "Processando PDF...";
         hideBanner();
 
         try {
@@ -618,10 +1998,7 @@
           URL.revokeObjectURL(url);
 
           resetState(true);
-          showBanner(
-            "ok",
-            "PDF substituído e sanitizado baixado com sucesso. A sessão em memória foi encerrada imediatamente."
-          );
+          showBanner("ok", "PDF baixado com sucesso.");
         } catch (err) {
           showBanner("err", err.message || "Falha ao aplicar substituições.");
           btnAplicar.disabled = false;
@@ -629,6 +2006,10 @@
           btnAplicar.textContent = "Aplicar Substituições e Baixar PDF";
         }
       });
+
+      // Inicialização
+      setRegisterMode("voucher");
+      checkCurrentSession();
     })();
   </script>
 </body>

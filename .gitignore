@@ -13,9 +13,15 @@ htmlcov/
 # Ambiente e arquivos temporários
 .env
 .env.*
+!.env.example
+.DS_Store
 tmp/
 *.log
 
-# Segurança / LGPD: nunca versionar PDFs reais ou saídas geradas
+# Segurança / LGPD: nunca versionar PDFs reais, saídas geradas ou banco de contas local
 *.pdf
 !tests/fixtures/*.pdf
+data/
+*.db
+*.db-wal
+*.db-shm

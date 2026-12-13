@@ -47,6 +47,12 @@ def test_ordenacao_pares_mais_longo_primeiro() -> None:
             ItemSubstituicao(id="grp_1", variacoes=["Fulano", "Fulano de Tal"], substituto="Ciclano"),
             ItemSubstituicao(id="grp_2", variacoes=["Ignorado"], substituto=""),
             ItemSubstituicao(id="grp_3", variacoes=["Igual"], substituto="Igual"),
+            ItemSubstituicao(
+                id="grp_4",
+                variacoes=["Desmarcado"],
+                substituto="Nome 2",
+                selecionado=False,
+            ),
         ],
         [TermoManual(termo="Fulano de Tal", substituto="Ciclano Pereira")],
     )
@@ -211,13 +217,20 @@ def test_sanitizacao_pdf_sem_xmp_previo() -> None:
 def test_preservacao_mesma_fonte_embarcada_e_fallback_subset() -> None:
     from pathlib import Path
 
-    win_georgia = Path(r"C:\Windows\Fonts\georgia.ttf")
-    if win_georgia.is_file():
-        font_buf = win_georgia.read_bytes()
-        expected_token = "georgia"
-    else:
+    candidatos_ttf = [
+        (Path(r"C:\Windows\Fonts\georgia.ttf"), "georgia"),
+        (Path("/System/Library/Fonts/Supplemental/Georgia.ttf"), "georgia"),
+        (Path("/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"), "dejavu"),
+    ]
+    font_buf = None
+    expected_token = "droid"
+    for caminho, token in candidatos_ttf:
+        if caminho.is_file():
+            font_buf = caminho.read_bytes()
+            expected_token = token
+            break
+    if font_buf is None:
         font_buf = bytes(fitz.Font("cjk").buffer)
-        expected_token = "droid"
 
     doc_orig = fitz.open()
     try:
@@ -315,4 +328,57 @@ def test_substituicao_nome_quebrado_em_multiplos_rects_sem_duplicar() -> None:
         doc_final.close()
 
     for removido in ("Carlos", "Alberto", "Menezes"):
+        assert not _contem_termo_em_bytes_ou_objetos(pdf_final, removido)
+
+
+def test_substituicao_automatica_nome_numerado_e_itens_desmarcados() -> None:
+    pdf_original = criar_pdf_sintetico(
+        [
+            [
+                {"x": 50, "y": 80, "text": "PARTE: FULANO DE TAL", "fontsize": 12},
+                {"x": 50, "y": 110, "text": "Assinado por Fulano de Tal e Beltrano de Souza.", "fontsize": 11},
+                {"x": 50, "y": 140, "text": "Testemunha: Ciclano Pereira.", "fontsize": 11},
+            ]
+        ]
+    )
+
+    pdf_final, stats = aplicar_substituicoes_pdf(
+        pdf_original,
+        substituicoes=[
+            ItemSubstituicao(
+                id="grp_001",
+                variacoes=["Fulano de Tal", "FULANO DE TAL"],
+                substituto="Nome 1",
+                selecionado=True,
+            ),
+            ItemSubstituicao(
+                id="grp_002",
+                variacoes=["Beltrano de Souza"],
+                substituto="Nome 2",
+                selecionado=False,
+            ),
+            ItemSubstituicao(
+                id="grp_003",
+                variacoes=["Ciclano Pereira"],
+                substituto="Nome 2",
+                selecionado=True,
+            ),
+        ],
+    )
+
+    assert stats.total_pares_ativos == 3
+    doc_final = fitz.open(stream=pdf_final, filetype="pdf")
+    try:
+        texto = " ".join(doc_final[0].get_text("text").split())
+        assert "FULANO DE TAL" not in texto
+        assert "Fulano de Tal" not in texto
+        assert "Ciclano Pereira" not in texto
+        assert "NOME 1" in texto
+        assert "Nome 1" in texto
+        assert "Nome 2" in texto
+        assert "Beltrano de Souza" in texto
+    finally:
+        doc_final.close()
+
+    for removido in ("Fulano de Tal", "FULANO DE TAL", "Ciclano Pereira"):
         assert not _contem_termo_em_bytes_ou_objetos(pdf_final, removido)

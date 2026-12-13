@@ -1327,7 +1327,8 @@ def analisar_paginas(paginas: Sequence[str], detector: PiiDetector) -> list[Grup
             variacoes=g["variacoes"],
             total_ocorrencias=g["total_ocorrencias"],
             ocorrencias=g["ocorrencias"],
-            substituto="",
+            substituto=f"Nome {idx}",
+            selecionado=True,
         )
         for idx, g in enumerate(grupos_montados, start=1)
     ]

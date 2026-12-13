@@ -63,9 +63,12 @@ def test_agrupamento_variacoes_caixa_e_ordenacao_pessoa() -> None:
     assert grupos[0].variacoes == ["Fulano de Tal", "FULANO DE TAL"]
     assert grupos[0].total_ocorrencias == 2
     assert [occ.pagina for occ in grupos[0].ocorrencias] == [1, 2]
-    assert grupos[0].substituto == ""
+    assert grupos[0].substituto == "Nome 1"
+    assert grupos[0].selecionado is True
     assert grupos[1].valor_original == "Beltrano de Souza"
     assert grupos[1].total_ocorrencias == 1
+    assert grupos[1].substituto == "Nome 2"
+    assert grupos[1].selecionado is True
 
 
 def test_regex_heuristic_detector_com_fixture_sintetica() -> None:

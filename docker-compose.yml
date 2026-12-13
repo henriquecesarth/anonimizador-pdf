@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    ports:
+      - "${PORT:-8000}:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      AUTH_DB_PATH: /app/data/auth.db
+      COOKIE_SECURE: "${COOKIE_SECURE:-0}"
+      PDF_SESSION_TTL_SECONDS: "${PDF_SESSION_TTL_SECONDS:-900}"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
