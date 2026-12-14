@@ -1,0 +1,45 @@
+# fly.toml app configuration file generated for anonimizador-pdf on 2026-12-13T14:41:26-03:00
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'anonimizador-pdf'
+primary_region = 'iad'
+
+[build]
+  dockerfile = 'Dockerfile'
+
+[env]
+  AUTH_DB_PATH = '/app/data/auth.db'
+  COOKIE_SECURE = '1'
+  PDF_SESSION_TTL_SECONDS = '900'
+  PORT = '8000'
+
+[[mounts]]
+  source = 'auth_data'
+  destination = '/app/data'
+  initial_size = '1gb'
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
+
+  [http_service.concurrency]
+    type = 'requests'
+    hard_limit = 25
+    soft_limit = 20
+
+  [[http_service.checks]]
+    interval = '30s'
+    timeout = '5s'
+    grace_period = '20s'
+    method = 'GET'
+    path = '/api/health'
+
+[[vm]]
+  memory = '1gb'
+  cpus = 1

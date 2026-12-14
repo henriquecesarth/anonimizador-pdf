@@ -28,7 +28,7 @@
     },
     "deploy": {
       "status": "done",
-      "notes": "Dockerfile baseado em python:3.11-slim com fontes abertas (fonts-liberation, fonts-dejavu-core), gosu (execução não-root compatível com volumes montados em /app/data), uvicorn --workers 1 --proxy-headers e HEALTHCHECK em /api/health; acompanhado de .dockerignore, docker-compose.yml e .env.example."
+      "notes": "Dockerfile baseado em python:3.11-slim com fontes abertas (fonts-liberation, fonts-dejavu-core), gosu (execução não-root compatível com volumes montados em /app/data), uvicorn --workers 1 --proxy-headers e HEALTHCHECK em /api/health; acompanhado de .dockerignore, docker-compose.yml, .env.example e fly.toml (região iad Ashburn/US, 1 GB RAM, volume auth_data em /app/data, auto_stop_machines='stop')."
     },
     "tests": {
       "status": "done",
